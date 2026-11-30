@@ -107,6 +107,32 @@ async function renderHeader() {
   $('#tab-icon').src = tab.favIconUrl || faviconFor(tab.url);
 }
 
+/** Copy the tab's name exactly as the tab shows it, color marker and label included. */
+let copyTimer;
+async function copyTitle() {
+  const btn = $('#copy-title');
+  let ok = false;
+  try {
+    // Read it now: the title changes a moment after a color or label is picked.
+    const { title } = await chrome.tabs.get(tab.id);
+    await navigator.clipboard.writeText(title || '');
+    ok = true;
+  } catch (e) {
+    console.warn('TabMarks: copy failed', e);
+  }
+  const text = ok ? 'Copied' : 'Couldn’t copy the tab name';
+  btn.classList.toggle('done', ok);
+  btn.classList.toggle('failed', !ok);
+  btn.title = text;
+  $('#copy-status').textContent = text;
+  clearTimeout(copyTimer);
+  copyTimer = setTimeout(() => {
+    btn.classList.remove('done', 'failed');
+    btn.title = 'Copy tab name';
+    $('#copy-status').textContent = '';
+  }, 1500);
+}
+
 // ---------------------------------------------------------------------------
 // Current mark pill
 
@@ -684,6 +710,9 @@ function flushNote() {
 
 function bind() {
   for (const b of document.querySelectorAll('.views button')) b.addEventListener('click', () => setView(b.dataset.view));
+  // Keep focus (and the caret) where it was, so the quick-pick keys still work.
+  $('#copy-title').addEventListener('mousedown', (e) => e.preventDefault());
+  $('#copy-title').addEventListener('click', copyTitle);
   $('#open-options').addEventListener('click', () => chrome.runtime.openOptionsPage());
   $('#edit-shortcuts').addEventListener('click', () => chrome.tabs.create({ url: 'chrome://extensions/shortcuts' }));
   $('#note').addEventListener('input', () => {

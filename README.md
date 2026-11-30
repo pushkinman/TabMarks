@@ -85,6 +85,7 @@ Developed and tested in Brave. Any Chromium browser with Manifest V3 should work
 - **Up to 40 quick labels** in groups. The defaults are General, Pull requests and Work. You can add, rename, reorder and delete groups.
 - **Labels carry colors.** *Awaiting review* also turns the tab Review-amber, unless you picked a color by hand.
 - **Custom labels:** type anything that isn't a label and press Enter.
+- **Copy tab name:** the button in the popup header copies the name exactly as the tab shows it, such as `🟨 [👀 Awaiting review] Fix race condition…`.
 - Right-click any page → **TabMarks** for colors, labels and the note.
 
 ### Readable at a glance

@@ -31,6 +31,34 @@ body {
   font-weight: 600;
   font-size: 13px;
 }
+#copy-title {
+  flex: none;
+  align-self: flex-start;
+  width: 28px;
+  height: 28px;
+}
+#copy-title .i-done,
+#copy-title.done .i-copy {
+  display: none;
+}
+#copy-title.done .i-done {
+  display: block;
+}
+#copy-title.done {
+  color: var(--accent);
+  background: var(--accent-soft);
+}
+#copy-title.failed {
+  color: var(--danger);
+}
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
 
 
 /* View switcher ----------------------------------------------------------- */
