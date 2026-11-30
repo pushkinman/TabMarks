@@ -40,7 +40,7 @@ TabMarks marks **the tab itself** and leaves your tab order alone. Give a tab a 
 
 TabMarks isn't on the Chrome Web Store, so you load it from this repository. It takes a minute:
 
-1. Download **`TabMarks-1.3.0.zip`** from the [latest release](https://github.com/pushkinman/TabMarks/releases/latest) and unzip it somewhere permanent, not Downloads. The browser loads the extension from that folder every time it starts.
+1. Download **`TabMarks-1.4.0.zip`** from the [latest release](https://github.com/pushkinman/TabMarks/releases/latest) and unzip it somewhere permanent, not Downloads. The browser loads the extension from that folder every time it starts.
    Or clone the repository, which makes updating a single `git pull`:
    ```bash
    git clone https://github.com/pushkinman/TabMarks.git
@@ -126,7 +126,7 @@ Developed and tested in Brave. Any Chromium browser with Manifest V3 should work
 
 <table>
   <tr>
-    <td width="50%"><img src="docs/media/popup-tabs.png" alt="The Tabs view: marked tabs grouped by color with labels and note previews, plus a Recently closed list"></td>
+    <td width="50%"><img src="docs/media/popup-tabs.png" alt="The Tabs view: marked tabs grouped by color with labels and note previews"></td>
     <td width="50%"><img src="docs/media/popup-settings.png" alt="The Settings view: icon style, symbol, where to show the mark, title marker, label style, notes and theme"></td>
   </tr>
   <tr>
